@@ -1,0 +1,9 @@
+// _buttons.scss - estilos de botones reutilizables
+.btn {
+  @extend .transition-button; // nota: con Tailwind se usan utilidades; esto es para SASS modular.
+  border-radius: 0.5rem;
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,166,237,0.18);
+  }
+}

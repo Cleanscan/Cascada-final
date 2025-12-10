@@ -1,0 +1,95 @@
+/* styles.css (resultado compilado del SASS modular + utilidades adicionales)
+   - Contiene keyframes y clases helper usadas en el demo.
+   - En producción, estas reglas vendrían de un build (SASS -> CSS) y Tailwind generado con Purge + Autoprefixer.
+*/
+
+/* Variables (simuladas en CSS) */
+:root{
+  --ups-navy: #002B5B;
+  --ups-celeste: #00A6ED;
+  --ups-lightgray: #F5F5F5;
+}
+
+/* Animation: fade + slide (aplicada al banner elements) */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Helper class to use the animation with sensible defaults */
+.animate-fade-slide {
+  animation-name: fadeSlideIn;
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(.16,.84,.35,1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+/* Stagger with inline style animation-delay is used in markup.
+   If needed, additional utility classes can be generated in build step. */
+
+/* Smooth transition utilities used for buttons and menu items */
+.transition-button {
+  transition-property: transform, background-color, color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(.4,0,.2,1);
+}
+
+.transition-menu {
+  transition-property: color, background-color, transform, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+/* Mobile menu slide down/up via max-height and opacity */
+#mobile-menu {
+  max-height: 0;
+  transition: max-height 260ms ease, opacity 180ms ease;
+  opacity: 0;
+}
+#mobile-menu.menu-open {
+  max-height: 400px; /* suficiente para mostrar contenido */
+  opacity: 1;
+}
+#mobile-menu.menu-closing {
+  max-height: 0;
+  opacity: 0;
+}
+
+/* Accessibility: focus-visible outline (if using :focus-visible polyfills, they'd help older browsers) */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--ups-celeste);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide,
+  .transition-button,
+  .transition-menu,
+  #mobile-menu {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tiny helpers for colors used directly in CSS where Tailwind classes aren't used */
+.text-ups-navy { color: var(--ups-navy); }
+.bg-ups-celeste { background-color: var(--ups-celeste); }
+.bg-ups-navy { background-color: var(--ups-navy); }
+.border-ups-celeste { border-color: var(--ups-celeste); }
+.bg-ups-lightgray { background-color: var(--ups-lightgray); }
+
+/* Small responsive tweaks if needed */
+@media (min-width: 768px) {
+  /* nothing crítico: Tailwind maneja layout; aquí pueden ir ajustes finos */
+}
